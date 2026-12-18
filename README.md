@@ -49,9 +49,11 @@ The SWAT team hosts these archives. Extract the files and check formats, dates a
 
 ## Cite SWIFT
 
-Antony Kishoare J. *SWIFT: SWAT+ Input File Tool*. Zenodo. [10.5281/zenodo.19425949](https://doi.org/10.5281/zenodo.19425949)
+Antony Kishoare J (2026). *SWIFT: SWAT+ Input File Tool* (v2.0.0) [Software]. Zenodo. [10.5281/zenodo.25370241](https://doi.org/10.5281/zenodo.25370241)
 
-This DOI covers the software across versions. For a reproducible study, record the exact build, weather products, dates and processing choices. Use the version-specific DOI when available.
+[All versions](https://doi.org/10.5281/zenodo.19425949) · [BibTeX](docs/SWIFT.bib)
+
+For a reproducible study, record the exact build, weather products, dates and processing choices.
 
 ## Support and feedback
 

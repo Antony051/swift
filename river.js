@@ -155,12 +155,14 @@ document.addEventListener('click',e=>{
   if(item)openInfo(...help[item.dataset.info]);
 });
 $('.shot').onclick=()=>openInfo('Station preview','<img alt="Station Preview and Download" src="'+screenshot()+'">',true);
-const citation=`@software{swift,
+const citation=`@software{swift2026v2,
+  year = {2026},
+  version = {2.0.0},
   author = {{Antony Kishoare J}},
   title = {{SWIFT: SWAT+ Input File Tool}},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.19425949},
-  url = {https://doi.org/10.5281/zenodo.19425949}
+  doi = {10.5281/zenodo.25370241},
+  url = {https://doi.org/10.5281/zenodo.25370241}
 }`;
 $('#copy').onclick=async()=>{
   try{

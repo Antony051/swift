@@ -1,0 +1,44 @@
+{
+  "title": "SWIFT: An Integrated No-Code Tool for Weather Data Acquisition, Preprocessing and Input Generation for SWAT+ Hydrological Modelling",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Antony Kishoare J",
+      "affiliation": "Centre for Water Resources, Anna University, Chennai, India"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Arunbabu, E.",
+      "type": "Supervisor",
+      "affiliation": "Centre for Water Resources, Anna University, Chennai, India"
+    }
+  ],
+  "description": "<p><strong><a href=\"https://antony051.github.io/swift/\">Visit the SWIFT website for the Windows application, user manual and example datasets</a></strong></p>\n<p>Preparing meteorological inputs for SWAT+ requires researchers to reconcile differences in spatial resolution, time steps, record length and missing observations. SWIFT (SWAT+ Input File Tool) is a graphical Windows application that brings these tasks into a single workflow without requiring programming.</p>\n<p>Users can begin with a watershed polygon, station coordinates, CSV or NetCDF observations, or an existing SWAT+ weather folder. SWIFT retrieves meteorological data through NASA POWER on AWS, selects rainfall cells intersecting a study area and samples supporting variables at the target coordinates. Users can inspect time series, compare rainfall products and review spatial or space-time estimates for missing observations before accepting repairs.</p>\n<p>SWIFT calculates the fourteen monthly SWAT+ weather generator parameters, processes subdaily rainfall and estimates evapotranspiration using Hargreaves–Samani or FAO-56 Penman–Monteith. Saved project revisions, run comparisons and output receipts document how input choices affect subsequent weather files. Reference checks have used meteorological records from the Robit watershed in Ethiopia and selected stations in Spain.</p>",
+  "notes": "Please cite the specific SWIFT release and the weather products used. Report the processing period, time convention, station selection, repairs and weather generator reference period.",
+  "keywords": [
+    "SWAT+",
+    "Soil and Water Assessment Tool",
+    "Hydrological modelling",
+    "Watershed modelling",
+    "Weather generator",
+    "Meteorological data preprocessing",
+    "NASA POWER",
+    "Gridded meteorological data",
+    "Spatio-temporal interpolation",
+    "Missing data reconstruction",
+    "Weather data quality control",
+    "Potential evapotranspiration",
+    "Precipitation analysis",
+    "Hydroinformatics",
+    "Research software",
+    "No-code software"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://antony051.github.io/swift/",
+      "relation": "isDescribedBy"
+    }
+  ]
+}
