@@ -1,6 +1,6 @@
 # SWIFT · SWAT+ Input File Tool
 
-[**Download for Windows**](https://github.com/Antony051/swift/releases/latest) · [**Download user manual** (PDF, 25 pages)](docs/SWIFT_2_User_Manual.pdf?raw=true) · [Project website](https://antony051.github.io/swift/) · [Release history](https://github.com/Antony051/swift/releases) · [Cite SWIFT](#cite-swift)
+[**Download for Windows**](https://github.com/Antony051/swift/releases/latest) · [**Download user manual** (PDF, 25 pages)](docs/SWIFT_2_User_Manual.pdf?raw=true) · [Project website](https://swift-hydro.pages.dev/) · [Release history](https://github.com/Antony051/swift/releases) · [Cite SWIFT](#cite-swift)
 
 SWIFT prepares weather files and weather generator (WGN) statistics for SWAT+. Start with a watershed boundary, a list of stations or weather records you already have. Check the data and export the files from one Windows application, without writing code.
 
