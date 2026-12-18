@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use SWIFT in your research, please cite the software and the weather products used."
+title: "SWIFT: SWAT+ Input File Tool"
+type: software
+authors:
+  - name: "Antony Kishoare J"
+version: "2.0.0"
+license: MIT
+repository: "https://github.com/Antony051/swift"
+url: "https://antony051.github.io/swift/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.19425949"
+    description: "SWIFT software record across versions"
