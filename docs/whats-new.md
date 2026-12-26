@@ -10,7 +10,12 @@ Version 2.1 makes the 2.0 workflow easier to follow. Projects saved in 2.0 open 
 | Compare runs | The **Changes** tab shows what you changed since the last run, and how the last two runs differ. It also works without a project until you close SWIFT. |
 | Replace weather files | One dialog lists the files a download would replace. Tick those to replace, or keep them all. NetCDF import shows the same information in a **Replaces** column. |
 | Cite an export | Each export includes `swift-citation.txt` with the software citation, a draft methods paragraph and the source of each variable. |
+| Set the wet-day threshold | Choose how much rain makes a wet day under **Settings → Rainfall method**. The default is 1 mm. Enter 0 to count any rain, or any value up to 10 mm. It sets the wet days per month and the wet-day probabilities. Daily files and rainfall amounts don’t change. |
 | Read the interface | Larger small text, clearer labels and icons, and plainer messages. **Generate & Output** is now **Generate Output**. |
+
+The wet-day threshold was added to 2.1.0 later on 26 December 2026. If **Settings → Rainfall method** doesn’t show it, download SWIFT.exe again. The default gives the same weather files and statistics as the first 2.1.0 file.
+
+When you compare SWIFT with another weather generator, use the same threshold. Some tools count any rain as a wet day.
 
 ## Added in SWIFT 2.0
 

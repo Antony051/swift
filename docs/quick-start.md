@@ -36,7 +36,7 @@ Use **Visualizer** and **QC Audit** to check gaps, extremes and temperature rang
 
 ## 4. Generate and inspect the files
 
-Choose dates and the evapotranspiration method in **Settings**. Open **Generate Output** and choose **Generate files**. Review the completion message and save the output location. Import the WGN tables and observed weather into SWAT+ Editor. Check station assignments and simulation dates before running the model.
+Choose dates and the evapotranspiration method in **Settings**. A day counts as wet from 1 mm of rain. To use another threshold, open **Rainfall method**. Open **Generate Output** and choose **Generate files**. Review the completion message and save the output location. Import the WGN tables and observed weather into SWAT+ Editor. Check station assignments and simulation dates before running the model.
 
 ## 5. Compare a second run
 

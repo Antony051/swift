@@ -30,7 +30,7 @@ SWIFT prepares weather files and weather generator (WGN) statistics for SWAT+. S
 - **Check data before export.** Inspect rainfall and temperature plots, export the QC audit and review suggested repairs for missing observations.
 - **Compare alternatives.** Examine rainfall sources for the same station and period, then compare monthly WGN statistics across runs.
 - **Track project revisions.** Compare saved inputs and settings, see what changed between your last two runs, verify output receipts and restore earlier revisions as new drafts.
-- **Prepare SWAT+ files.** Choose the simulation period and evapotranspiration method, generate weather files and WGN tables, then import them in SWAT+ Editor. Each export includes a citation file with the data sources.
+- **Prepare SWAT+ files.** Choose the simulation period, evapotranspiration method and wet-day threshold, generate weather files and WGN tables, then import them in SWAT+ Editor. Each export includes a citation file with the data sources.
 
 ## Run SWIFT on Windows
 

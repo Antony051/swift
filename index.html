@@ -130,7 +130,7 @@ document.write(`<link rel="preload" as="image" fetchpriority="high" href="assets
     <div id="rain"></div>
     <dl class="stats" id="rainstats" aria-live="polite"></dl>
   </div>
-  <p class="note">From the SWAT+ example dataset. SWIFT counts a day as wet from 1&nbsp;mm.</p>
+  <p class="note">From the SWAT+ example dataset. A day counts as wet from 1&nbsp;mm here. You can change that threshold in SWIFT.</p>
   <div class="aside-pair">
     <div>
       <h3>Gaps are filled only when you say so</h3>
@@ -205,7 +205,8 @@ document.write(`<link rel="preload" as="image" fetchpriority="high" href="assets
       <tr><th scope="row">Mean monthly rainfall</th><td>0.0004 mm</td><td>Matches to rounding</td></tr>
       <tr><th scope="row">Mean wind speed</th><td>0.0005 m/s</td><td>Matches to rounding</td></tr>
       <tr><th scope="row">Mean daily solar radiation</th><td>0.035 MJ/m²</td><td>Close</td></tr>
-      <tr><th scope="row">Wet days per month</th><td>15 days</td><td>Different rule. SWIFT counts a day as wet from 1&nbsp;mm, so drizzle in these gridded records is left out. This also changes the wet-day probabilities.</td></tr>
+      <tr><th scope="row">Wet days per month</th><td>0.004 days</td><td>Matches to rounding when both count any rain as a wet day (threshold set to 0). With SWIFT’s default of 1&nbsp;mm, drizzle is left out and the count is up to 15 days lower.</td></tr>
+      <tr><th scope="row">Wet-day probabilities</th><td>0.016</td><td>Close, with the same setting. With the default they are up to 0.37 lower.</td></tr>
       <tr><th scope="row">Half-hour rainfall peak</th><td>10.7 mm</td><td>Estimated. Daily records don’t contain it, so SWIFT applies a coefficient you can change.</td></tr>
     </tbody>
   </table>
