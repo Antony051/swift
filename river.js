@@ -114,18 +114,18 @@ const example=`<h3>Robit, Ethiopia</h3>
 <li><a href="https://swat.tamu.edu/docs/swat/spain-dataset/tmp.rar">Temperature (RAR) ↗</a></li>
 <li><a href="https://swat.tamu.edu/docs/swat/spain-dataset/swatplus_wgn_SPAIN_sqlite.zip">SWAT+ WGN database (ZIP) ↗</a></li></ul>
 <p>These are original archives. Extract the files and check their format, units and dates before importing into SWIFT.</p>`;
-const quick='<ol><li>Open SWIFT.exe on Windows 64-bit with WebView2 installed. Choose <b>New Project</b> and a folder for the run.</li><li>Choose the data you have. Import station metadata or draw a polygon under Watershed.</li><li>Load daily files or select a product and period under Weather Sources. Preview the grid before downloading.</li><li>Review the QC Audit, confirm dates and units in Settings and choose Generate &amp; Output.</li></ol>';
+const quick='<ol><li>Open SWIFT.exe on Windows 64-bit with WebView2 installed. Choose <b>New Project</b> and a folder for the run.</li><li>Choose the data you have. Import station metadata or draw a polygon under Watershed.</li><li>Load daily files or select a product and period under Weather Sources. Preview the grid before downloading.</li><li>Review the QC Audit, confirm dates and units in Settings and choose Generate Output.</li></ol>';
 const help={
  quick:['Quick start',quick+example],
  area:['Define your study area','<p>Already have stations? Import a CSV with id, name, lat, lon and elev columns. Otherwise, open Watershed and load a boundary or draw a polygon around your area. Use an existing watershed outline if you need a precise basin.</p>'],
- stations:['Select stations','<p>Pick a rainfall source in Weather Sources. Preview cells that intersect the boundary. A cell centre may be outside the basin. Select all or click individual markers, then choose Use Previewed Stations.</p><p>Temperature and other variables are sampled at the rainfall coordinates. Interpolation preserves alignment without increasing the original spatial resolution.</p>'],
+ stations:['Select stations','<p>Pick a rainfall source in Weather Sources. Preview cells that intersect the boundary. A cell centre may be outside the basin. Select all or click individual markers, then choose Use previewed stations.</p><p>Temperature and other variables are sampled at the rainfall coordinates. Interpolation preserves alignment without increasing the original spatial resolution.</p>'],
  check:['Quality checks','<p>Use QC Audit and the Visualizer to inspect missing dates, unusual rainfall and inconsistent temperature ranges. Check the original series and units before making changes.</p><p>Data Mending can estimate missing observations using a nearest neighbour, nearby stations or a space-time window. Review the suggestions before applying them. Keep the original measurements for comparison.</p>'],
- export:['Export to SWAT+','<p>Confirm the simulation period and evapotranspiration method in Settings. Run Generate &amp; Output and inspect the saved files. In SWAT+ Editor, import the weather generator tables and observed weather files. Verify the assigned stations and simulation dates.</p>'],
+ export:['Export to SWAT+','<p>Confirm the simulation period and evapotranspiration method in Settings. Run Generate Output and inspect the saved files. In SWAT+ Editor, import the weather generator tables and observed weather files. Verify the assigned stations and simulation dates.</p>'],
  sources:['Weather data sources','<p>SWIFT reads NASA POWER data from AWS. The table lists the earliest selectable year for daily rainfall in SWIFT. Check availability for your requested dates and location. Solar coverage starts in 1984.</p><p>Downloads use UTC days. Check the day boundary when comparing with local observations. Internet access is required for online data, elevation lookups and map tiles.</p><a href="https://power.larc.nasa.gov/">NASA POWER documentation ↗</a>'],
  stats:['Weather statistics','<p>SWIFT groups daily records by station and calendar month to calculate weather generator (WGN) inputs. These include rainfall totals, variability, skewness, wet-day transition probabilities and temperature statistics.</p><p>Rainfall shows monthly peak half-hour depths from two neighbouring cells. The WGN view compares monthly mean maximum temperatures.</p>'],
  validation:['Robit wind validation','<p>All 12 monthly wind means agreed to three decimal places in this check. Daily wind speeds from the original Robit file were grouped by calendar month across years and averaged independently. The line shows equality. This check tests the calculation for this dataset.</p><table><tr><th>Month</th><th>Independent</th><th>SWIFT</th></tr>'+measurements.wind.map(([a,b],i)=>'<tr><td>'+months[i]+'</td><td>'+a.toFixed(6)+'</td><td>'+b.toFixed(3)+'</td></tr>').join('')+'</table><p>All values in m/s.</p>'],
  example:['Example datasets',example],
- history:['Project versioning','<p>Save your work in a project to keep its history. Open Run History and select two saved runs to compare the input files and settings used to generate them.</p><p>Use Verify receipt to check the saved outputs. To revisit a setup, select a saved revision and choose Restore Revision. SWIFT opens it as a new draft, preserving the earlier run.</p>'],
+ history:['Project versioning','<p>Save your work in a project to keep its history. Open Run History and select two saved runs to compare the input files and settings used to generate them.</p><p>The Changes tab under Generate Output compares your last two runs. Use Verify receipt to check the saved outputs. To revisit a setup, select a saved revision and choose Restore revision. SWIFT opens it as a new draft, preserving the earlier run.</p>'],
  discussion:['Discussion',`<p class="notice"><a href="https://github.com/Antony051/swift/issues/new/choose">Start a public thread on GitHub ↗</a> or <a href="https://github.com/Antony051/swift/issues">browse existing issues</a>.</p><p>Choose a topic to see what to include.</p>
  <details><summary>Ask for help</summary>Include the SWIFT version, the step you tried and what happened. Remove private data from screenshots.</details>
  <details><summary>Share a tip</summary>Describe the problem, the steps that worked and how you checked the result.</details>
@@ -154,15 +154,15 @@ document.addEventListener('click',e=>{
   const item=e.target.closest('[data-info]');
   if(item)openInfo(...help[item.dataset.info]);
 });
-$('.shot').onclick=()=>openInfo('Station preview','<img alt="Station Preview and Download" src="'+screenshot()+'">',true);
-const citation=`@software{swift2026v2,
+$('.shot').onclick=()=>openInfo('Station preview','<img alt="Station Preview" src="'+screenshot()+'">',true);
+const citation=`@software{swift2026v21,
   year = {2026},
-  version = {2.0.0},
+  version = {2.1.0},
   author = {{Antony Kishoare J}},
   title = {{SWIFT: SWAT+ Input File Tool}},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25370241},
-  url = {https://doi.org/10.5281/zenodo.25370241}
+  doi = {10.5281/zenodo.19425949},
+  url = {https://doi.org/10.5281/zenodo.19425949}
 }`;
 $('#copy').onclick=async()=>{
   try{
