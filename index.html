@@ -1,72 +1,276 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWIFT 2.1: weather inputs for SWAT+</title>
+<meta name="description" content="SWIFT is a free Windows app that downloads, checks and exports weather inputs for SWAT+. Start from a watershed boundary or your own stations. No code required.">
 <link rel="canonical" href="https://swift-hydro.pages.dev/">
-<meta property="og:url" content="https://swift-hydro.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SWIFT 2.1 — SWAT+ Input File Tool">
-<meta property="og:description" content="Prepare, check and compare weather inputs for SWAT+. Download SWIFT for Windows, the user manual and example datasets.">
-<meta property="og:image" content="https://swift-hydro.pages.dev/assets/day.png">
+<meta property="og:url" content="https://swift-hydro.pages.dev/">
+<meta property="og:title" content="SWIFT 2.1: weather inputs for SWAT+">
+<meta property="og:description" content="Download, check and export weather inputs for SWAT+. Free Windows app, no code required.">
+<meta property="og:image" content="https://swift-hydro.pages.dev/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 if (location.hostname === 'antony051.github.io' && /^\/swift(?:\/index\.html|\/)?$/.test(location.pathname)) {
   location.replace('https://swift-hydro.pages.dev/' + location.search + location.hash);
 }
+let view = 'day';
+try { if (localStorage.swiftView === 'night') view = 'night'; } catch {}
+document.documentElement.classList.toggle('night', view === 'night');
+// Fetch the right painting early: a small crop on phones, the whole river on wide screens.
+document.write(`<link rel="preload" as="image" fetchpriority="high" href="assets/river-${view}${matchMedia('(max-width:1000px)').matches ? '-top' : ''}.webp">`);
 </script>
-<link rel="icon" href="assets/swift.ico"><title>SWIFT 2.1 — SWAT+ Input File Tool</title>
-<script>try{document.documentElement.classList.toggle('night',localStorage.swiftView==='night')}catch{}</script>
-<link rel="stylesheet" href="river.css"><script src="data.js"></script><script src="river.js" defer></script></head>
-<body id="top">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SWIFT","alternateName":"SWAT+ Input File Tool","softwareVersion":"2.1.0","applicationCategory":"ScienceApplication","operatingSystem":"Windows 64-bit","url":"https://swift-hydro.pages.dev/","downloadUrl":"https://github.com/Antony051/swift/releases/download/v2.1.0/SWIFT.exe","license":"https://github.com/Antony051/swift/blob/master/LICENSE","sameAs":"https://doi.org/10.5281/zenodo.19425949","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":[{"@type":"Person","name":"Antony Kishoare J"},{"@type":"Person","name":"Dr. Arunbabu E"}]}
+</script>
+<script src="data.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#area">Skip to content</a>
 
-<header><div class="bar">
-<a href="#top" class="brand"><img src="assets/swift.ico" alt="">SWIFT</a>
-<nav id="links"><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#methods">Methods</a><a href="#docs">Docs</a><a href="#cite">Cite SWIFT</a><button data-info="discussion">Discussion</button></nav>
-<button id="theme" aria-label="Switch theme"></button>
-<a class="cta small" href="https://github.com/Antony051/swift/releases/download/v2.1.0/SWIFT.exe" download>Download <span>↓</span></a>
-<button id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
-</div></header>
-<main>
-<div class="land" aria-hidden="true">
-<img src="assets/day.png" alt=""><img class="moon" src="assets/night.png" alt="">
-<svg viewBox="0 0 267 800" preserveAspectRatio="none">
-<path id="stream" d="M74 66 Q111 73 90 82 T102 94 Q84 102 110 115 Q140 127 83 141 Q45 151 107 166 M71 199 C8 224 259 222 224 251 C203 266 274 277 259 312 S102 352 161 378 C260 420 169 431 145 448 S268 457 257 501 S112 526 186 554 S279 591 210 605 S254 624 223 646 S136 647 205 665 Q248 683 181 698 T132 728 L126 752"/>
-<use href="#stream" class="glint"/>
-</svg>
-</div>
-<section id="hero"><div>
-<p class="label">SWIFT 2.1　/　SWAT+ Input File Tool</p>
-<h1>Weather data,<br>ready for<br><em>SWAT+.</em></h1>
-<p class="lead">Start with a watershed or your own stations. Download, check and export weather inputs for SWAT+ without writing code.</p>
-<div class="actions"><a class="cta" download href="https://github.com/Antony051/swift/releases/download/v2.1.0/SWIFT.exe"><i data-icon="download"></i> Download for Windows</a><button data-info="quick">Quick start ↗</button></div>
-<small>Windows 64-bit　·　No Python required　·　140.5 MB · <a href="https://github.com/Antony051/swift/blob/master/LICENSE">MIT License</a></small></div>
-<button class="shot" aria-label="Enlarge station preview"><img src="assets/grid-day.png" alt="Station preview in SWIFT showing selected rainfall cells"><img class="moon" src="assets/grid-night.png" alt=""></button>
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/icon.png" width="34" height="34" alt="">SWIFT</a>
+  <nav id="links" aria-label="Main">
+    <a href="#area">How it works</a>
+    <a href="#evidence">Validation</a>
+    <a href="#sources">Data sources</a>
+    <a href="#start">Get started</a>
+    <a href="#cite">Cite</a>
+  </nav>
+  <button id="theme" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/><path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span>Night</span>
+  </button>
+  <a class="button small" href="https://github.com/Antony051/swift/releases/download/v2.1.0/SWIFT.exe">Download</a>
+  <button id="menu" type="button" aria-controls="links" aria-expanded="false">Menu</button>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <h1>Weather data,<br>ready for SWAT+</h1>
+  <p class="lead">SWIFT is a free Windows app. Give it a watershed or your own stations, and it downloads, checks and exports the weather inputs your model needs. You don’t write any code.</p>
+  <p class="actions">
+    <a class="button" href="https://github.com/Antony051/swift/releases/download/v2.1.0/SWIFT.exe">Download for Windows</a>
+    <a class="link" href="docs/SWIFT_2.1_User_Manual.pdf">Read the manual (PDF)</a>
+  </p>
+  <p class="phone-only">SWIFT runs on Windows. Open this page on your PC to install it.</p>
+  <p class="fine">Version 2.1 for 64-bit Windows, 140.5&nbsp;MB. <a href="https://github.com/Antony051/swift/blob/master/LICENSE">MIT License</a>. Windows may show a <a href="#start">publisher warning</a>.</p>
 </section>
-<section id="workflow"><div><p class="label">Workflow</p><h2>From watershed<br>to weather files</h2></div>
-<div class="steps"><button data-info="area"><i data-icon="mountain"></i>Define<br>area</button><button data-info="stations"><i data-icon="pin"></i>Select<br>stations</button><button data-info="check"><i data-icon="qc"></i>Check<br>data</button><button data-info="export"><i data-icon="file"></i>Export</button></div></section>
-<section id="features"><div class="wide"><p class="label">Features</p><h2>Explore SWIFT</h2>
-<div class="showcase"><div class="window"><div class="title"><b>SW</b> SWIFT <span>−　□</span></div><div id="demo" aria-live="polite"></div></div>
-<div class="options" aria-label="Feature previews"><button data-tab="map"><i data-icon="pin"></i>Station map</button><button data-tab="rain" aria-pressed="true"><i data-icon="rain"></i>Rainfall comparison</button><button data-tab="repair"><i data-icon="tool"></i>Data mending</button><button data-tab="wgn"><i data-icon="chart"></i>WGN comparison</button>
-<button data-tab="history"><i data-icon="history"></i>Project versioning</button></div></div>
-<div class="tour"><p id="caption" aria-live="polite"></p><button data-info="tour">All features ↗</button></div></div></section>
-<section id="sources"><div><p class="label">Weather data</p><h2>Weather data sources</h2>
-<table><thead><tr><th>Product</th><th>Grid (lat × lon)</th><th>Daily from</th></tr></thead><tbody>
-<tr><td>MERRA-2</td><td>0.5° × 0.625°</td><td>1981</td></tr>
-<tr><td>GEOS-IT</td><td>0.5° × 0.625°</td><td>2020</td></tr>
-<tr><td>IMERG Final</td><td>0.1° × 0.1°</td><td>1998</td></tr></tbody></table>
-<button data-info="sources"><i data-icon="cloud"></i> NASA POWER via AWS ↗</button></div></section>
-<section id="methods"><div class="wide"><p class="label">Methods</p><h2>Methods &amp; validation</h2><div class="methods"><div id="validation"></div><div>
-<button data-info="stats">Weather statistics ↗</button><button data-info="check">Quality checks ↗</button><button data-info="validation">Validation report ↗</button></div></div></div></section>
-<section id="docs"><div><p class="label">Docs</p><h2>Documentation &amp; tutorials</h2>
-<div class="books"><button data-info="quick"><i data-icon="book"></i>Quick start</button><a href="docs/SWIFT_2.1_User_Manual.pdf" download><i data-icon="download"></i>User manual (PDF)</a><button data-info="example"><i data-icon="book"></i>Example datasets</button></div></div></section>
-<section id="cite"><div><p class="label">Cite</p><h2>Cite SWIFT</h2><div class="actions"><a class="doi" href="https://doi.org/10.5281/zenodo.19425949">SWIFT: SWAT+ Input File Tool · v2.1.0<br><span>DOI: 10.5281/zenodo.19425949</span></a><button id="copy" aria-live="polite"><i data-icon="copy"></i>Copy BibTeX</button></div></div></section>
-<section id="about"><div><h2>Developer details</h2>
-<p>Centre for Water Resources<br>Anna University, Chennai</p>
-<div class="people">
-<a href="https://www.linkedin.com/in/antonykishoare/"><b>AJ</b>Antony Kishoare J <span>↗</span></a>
-<a href="https://www.linkedin.com/in/dr-arunbabu-elangovan-120076298/"><b>AE</b>Dr. Arunbabu E <span>↗</span></a>
-</div></div></section>
-</main>
-<footer><a class="brand" href="#top"><img src="assets/swift.ico" alt="">SWIFT</a><a href="https://github.com/Antony051/swift">GitHub ↗</a><a href="https://doi.org/10.5281/zenodo.19425949">All versions ↗</a><a href="https://www.linkedin.com/in/antonykishoare/">Contact ↗</a></footer>
-<dialog aria-labelledby="heading"><button class="close" aria-label="Close">×</button><h2 id="heading"></h2><div id="details"></div></dialog>
-</body></html>
 
+<aside class="river" aria-label="Page sections along the river">
+  <div class="scene">
+    <div class="painting"></div>
+    <svg viewBox="0 0 267 800" aria-hidden="true">
+      <path id="stream" d="M74 66 Q111 73 90 82 T102 94 Q84 102 110 115 Q140 127 83 141 Q45 151 107 166 M71 199 C8 224 259 222 224 251 C203 266 274 277 259 312 S102 352 161 378 C260 420 169 431 145 448 S268 457 257 501 S112 526 186 554 S279 591 210 605 S254 624 223 646 S136 647 205 665 Q248 683 181 698 T132 728 L126 752"/>
+    </svg>
+    <div id="stops"></div>
+    <span id="drop" aria-hidden="true"></span>
+  </div>
+</aside>
+
+<section id="area" data-stop="Study area" data-y="222">
+  <h2>Draw your study area. See which weather cells it needs.</h2>
+  <p class="intro">Drag the corners of this boundary. It uses the same rule as SWIFT: every grid cell that touches your area counts, even when its centre falls outside.</p>
+  <div class="tool" id="tool">
+    <div class="controls">
+      <fieldset>
+        <legend>Rainfall grid</legend>
+        <label><input type="radio" name="grid" value="merra" checked><span>MERRA-2 or GEOS-IT</span></label>
+        <label><input type="radio" name="grid" value="imerg"><span>IMERG Final</span></label>
+      </fieldset>
+      <button class="textbutton" id="reset" type="button">Reset boundary</button>
+    </div>
+    <p id="readout" aria-live="polite"></p>
+    <div class="map">
+      <div class="terrain"></div>
+      <svg id="map" viewBox="0 0 1000 709" role="group" aria-label="Map of the Lake Tana region, Ethiopia, with an adjustable boundary">
+        <path id="lake"/><path id="flow"/>
+        <path id="mesh"/>
+        <g id="cells"></g>
+        <path id="basin"/>
+        <g id="centres"></g>
+        <g class="place" transform="translate(488.9 425.4)"><circle r="6"/><text x="13" y="6">Robit station</text></g>
+        <text class="water" x="478" y="296" text-anchor="middle">Lake Tana</text>
+        <g id="handles"></g>
+      </svg>
+    </div>
+  </div>
+  <p class="key" id="mapkey"></p>
+  <p class="note">The starting outline is a rough sketch around Lake Tana, Ethiopia, not a delineated basin. Terrain: Mapzen Terrain Tiles on AWS (SRTM and others). Lakes and rivers: Natural Earth.</p>
+  <div class="plotbox" id="stations">
+    <div class="controls"><h3>Your station list</h3><button class="textbutton" id="allcells" type="button"></button></div>
+    <div class="rows" tabindex="0" role="region" aria-label="Station list">
+    <table>
+      <thead><tr><th scope="col">Station</th><th scope="col">Latitude</th><th scope="col">Longitude</th><th scope="col">Cell inside</th></tr></thead>
+      <tbody id="celllist"></tbody>
+    </table>
+    </div>
+  </div>
+  <p class="key">SWIFT builds the same list from your boundary. You can untick any cell, or skip this step and import your own stations.</p>
+</section>
+
+<section id="check" data-stop="Checks" data-y="300">
+  <h2>Look at the record before you trust it</h2>
+  <p class="intro">Plot every day on one timeline, then read the audit. SWIFT looks for missing days, unrealistic values and unusually long dry or wet spells.</p>
+  <div class="plotbox">
+    <div class="controls">
+      <div><h3>Daily rainfall at Robit, Ethiopia</h3><p id="rainday">Point at the chart to read a day.</p></div>
+      <label>Period
+        <select id="year"><option value="">1990 to 2013</option></select>
+      </label>
+    </div>
+    <div id="rain"></div>
+    <dl class="stats" id="rainstats" aria-live="polite"></dl>
+  </div>
+  <p class="note">From the SWAT+ example dataset. SWIFT counts a day as wet from 1&nbsp;mm.</p>
+  <div class="aside-pair">
+    <div>
+      <h3>Gaps are filled only when you say so</h3>
+      <p>SWIFT suggests values from the nearest station, several nearby stations, or a window of nearby places and dates. You review them first, and you can undo a repair.</p>
+    </div>
+    <div class="plotbox">
+      <div class="controls"><h3>Audit result for Robit</h3></div>
+      <dl class="pairs">
+        <div><dt>Missing days</dt><dd>0.00%</dd></div>
+        <div><dt>Highest daily rainfall</dt><dd>114.1 mm</dd></div>
+        <div><dt>Longest dry spell</dt><dd>164 days</dd></div>
+        <div><dt>Longest wet spell</dt><dd>48 days</dd></div>
+        <div><dt>Status</dt><dd>Pass</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="files" data-stop="Files" data-y="385">
+  <h2>Get the files SWAT+ reads</h2>
+  <p class="intro">SWIFT writes daily weather files, station lists and monthly weather generator statistics in one run. These lines come from a real Robit export.</p>
+  <div class="viewer">
+    <div class="filelist" id="filelist" role="group" aria-label="Choose a file"></div>
+    <div class="paper"><p id="filenote" aria-live="polite"></p><pre id="filetext" tabindex="0" aria-label="File contents"></pre></div>
+  </div>
+  <div class="aside-pair">
+    <div>
+      <h3>Know what changed between runs</h3>
+      <p>Save a project and SWIFT keeps each run. Compare two to see which inputs and settings differ, or restore an earlier setup as a new draft.</p>
+    </div>
+    <div class="plotbox">
+      <div class="controls"><h3>Last run compared with the one before</h3></div>
+      <div class="rows"><table>
+        <thead><tr><th scope="col">Input or setting</th><th scope="col">Previous</th><th scope="col">Last</th></tr></thead>
+        <tbody><tr><th scope="row">Half-hour rainfall coefficient</th><td>0.35</td><td>0.4</td></tr></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" data-stop="Validation" data-y="448">
+  <h2>Checked against published statistics</h2>
+  <p class="intro">We gave SWIFT 2.1 the daily records behind a published SWAT+ weather generator for Spain, covering 1979 to 2013, and compared the monthly results at three locations.</p>
+  <div class="plotbox">
+    <div class="controls">
+      <label>Statistic
+        <select id="stat">
+          <option value="tmp_max_ave">Mean maximum temperature</option>
+          <option value="tmp_min_ave">Mean minimum temperature</option>
+          <option value="pcp_ave">Mean monthly rainfall</option>
+          <option value="slr_ave">Mean daily solar radiation</option>
+          <option value="wnd_ave">Mean wind speed</option>
+        </select>
+      </label>
+      <label>Location
+        <select id="site">
+          <option value="wgn15974">43.64° N, 7.45° W</option>
+          <option value="wgn15978">43.68° N, 8.07° W</option>
+          <option value="wgn15985">43.69° N, 7.52° W</option>
+        </select>
+      </label>
+    </div>
+    <div id="plot"></div>
+    <p id="plotnote" aria-live="polite"></p>
+  </div>
+  <div class="scroll">
+  <table class="stack">
+    <caption>Largest monthly difference across the three locations</caption>
+    <thead><tr><th scope="col">Statistic</th><th scope="col">Difference</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mean high and low temperature</th><td>0.0005 °C</td><td>Matches to rounding</td></tr>
+      <tr><th scope="row">Mean monthly rainfall</th><td>0.0004 mm</td><td>Matches to rounding</td></tr>
+      <tr><th scope="row">Mean wind speed</th><td>0.0005 m/s</td><td>Matches to rounding</td></tr>
+      <tr><th scope="row">Mean daily solar radiation</th><td>0.035 MJ/m²</td><td>Close</td></tr>
+      <tr><th scope="row">Wet days per month</th><td>15 days</td><td>Different rule. SWIFT counts a day as wet from 1&nbsp;mm, so drizzle in these gridded records is left out. This also changes the wet-day probabilities.</td></tr>
+      <tr><th scope="row">Half-hour rainfall peak</th><td>10.7 mm</td><td>Estimated. Daily records don’t contain it, so SWIFT applies a coefficient you can change.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">This tests the calculations, not how well any weather product represents your basin. Rainfall and temperature come from AEMET’s gridded data; wind and solar come from CFSR. Two of the locations share a CFSR cell. Get the source data from the <a href="https://swat.tamu.edu/data/spain/">SWAT Spain page</a>.</p>
+</section>
+
+<section id="sources" data-stop="Data sources" data-y="530">
+  <h2>Weather you can download</h2>
+  <p class="intro">SWIFT reads NASA POWER data directly from AWS: rainfall, temperature, wind, dew point and solar radiation. You can also load your own CSV or NetCDF files.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th scope="col">Rainfall product</th><th scope="col">Grid (lat × lon)</th><th scope="col">Daily data from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">MERRA-2</th><td>0.5° × 0.625°</td><td>1981</td></tr>
+      <tr><th scope="row">GEOS-IT</th><td>0.5° × 0.625°</td><td>2020</td></tr>
+      <tr><th scope="row">IMERG Final</th><td>0.1° × 0.1°</td><td>1998</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul class="facts">
+    <li>Days follow UTC. Check the day boundary before comparing with local gauges.</li>
+    <li>Solar radiation starts in 1984.</li>
+    <li>Temperature, wind and the rest are sampled at the rainfall points. That lines the files up, but it doesn’t add detail.</li>
+  </ul>
+  <p><a class="link" href="https://power.larc.nasa.gov/">NASA POWER documentation</a></p>
+</section>
+
+<section id="start" data-stop="Get started" data-y="602">
+  <h2>Your first run</h2>
+  <ol class="steps">
+    <li><h3>Open SWIFT.exe</h3><p>There is nothing to install, but Windows needs <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">WebView2</a>. Choose New Project and pick a folder.</p><p>This release isn’t signed, so Windows may show a publisher warning. Run the file only if it came from the SWIFT page on GitHub. You can compare it with the <a href="https://github.com/Antony051/swift/blob/master/SHA256SUMS.txt">published checksum</a>.</p></li>
+    <li><h3>Tell it where</h3><p>Draw or load a boundary under Watershed, or import a station list.</p></li>
+    <li><h3>Add weather</h3><p>Load your daily files, or pick a product and period under Weather Sources.</p></li>
+    <li><h3>Check, then generate</h3><p>Review the QC Audit, confirm dates and units in Settings, and choose Generate Output.</p></li>
+  </ol>
+  <p class="actions">
+    <a class="button" href="docs/SWIFT_2.1_User_Manual.pdf">Open the user manual (PDF)</a>
+    <a class="link" href="https://github.com/Antony051/swift/issues/new/choose">Ask a question on GitHub</a>
+  </p>
+  <h3>Practise with example data</h3>
+  <ul class="downloads">
+    <li><a href="https://swat.tamu.edu/media/0mfdsemi/robit-swatplus-exampledatasets.zip">Robit, Ethiopia (ZIP)</a><span>Look for the ClimateRobit folder. The <a href="https://swat.tamu.edu/software/quick-start/">SWAT+ Quick Start</a> uses the same basin.</span></li>
+    <li><a href="https://swat.tamu.edu/docs/swat/spain-dataset/pcp.rar">Spain rainfall (RAR)</a><span>Gridded daily rainfall.</span></li>
+    <li><a href="https://swat.tamu.edu/docs/swat/spain-dataset/tmp.rar">Spain temperature (RAR)</a><span>Gridded daily maximum and minimum.</span></li>
+    <li><a href="https://swat.tamu.edu/docs/swat/spain-dataset/swatplus_wgn_SPAIN_sqlite.zip">Spain weather generator (ZIP)</a><span>The published statistics used above.</span></li>
+  </ul>
+  <p class="note">These are original archives from the SWAT website. Check their format, units and dates before importing.</p>
+</section>
+
+<section id="cite" data-stop="Cite" data-y="690">
+  <h2>Cite SWIFT</h2>
+  <p class="citation" id="citation">Antony Kishoare J (2026). SWIFT: SWAT+ Input File Tool (v2.1.0) [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.19425949">https://doi.org/10.5281/zenodo.19425949</a></p>
+  <p class="actions"><button class="button quiet" type="button" data-copy="text">Copy citation</button><button class="button quiet" type="button" data-copy="bib">Copy BibTeX</button><span id="copied" role="status"></span></p>
+  <h3>Who makes it</h3>
+  <p>SWIFT is developed at the Centre for Water Resources, Anna University, Chennai, by <a href="https://www.linkedin.com/in/antonykishoare/">Antony Kishoare J</a> and <a href="https://www.linkedin.com/in/dr-arunbabu-elangovan-120076298/">Dr. Arunbabu E</a>.</p>
+</section>
+</main>
+
+<div class="delta" aria-hidden="true"></div>
+<footer>
+  <a class="brand" href="#top"><img src="assets/icon.png" width="30" height="30" alt="">SWIFT</a>
+  <a href="https://github.com/Antony051/swift">Source on GitHub</a>
+  <a href="https://github.com/Antony051/swift/issues">Report a problem</a>
+  <a href="https://doi.org/10.5281/zenodo.19425949">All versions on Zenodo</a>
+</footer>
+</body>
+</html>
